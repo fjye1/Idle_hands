@@ -1,15 +1,9 @@
-// ─── Gift page ──────────────────────────────────────────────────────
-
-// TODO: swap for Lynn's Fresha gift card link once gift cards are set up in
-// Fresha (Sales → Gift cards). Until then this goes to the normal booking page.
-const FRESHA_GIFT_URL =
-  "https://www.fresha.com/book-now/idle-hands-massage-therapy-b85279f0/all-offer?share=true&pId=2722338";
-
-document.getElementById("fresha-gift-link").href = FRESHA_GIFT_URL;
-
-// Posted gift card requests go to the same Google Sheet as the contact form
-// (same Apps Script as js/contact_form.js). The script only stores
+// ─── Gift card by post (gift/post/index.html) ───────────────────────
+// Saves the delivery details to the same Google Sheet as the contact form
+// (same Apps Script as js/contact_form.js), then sends the buyer on to Fresha
+// to pay (FRESHA_GIFT_URL comes from js/base.js). The script only stores
 // name / email / phone / message, so the gift details are packed into message.
+
 const GIFT_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyPjirrTOJAm3w0jT6uM8jYexIQfciE74wi1YRAidB8SxoiujZKwet0RxHOAhxOidiF7g/exec";
 
@@ -23,8 +17,7 @@ giftForm.addEventListener("submit", async (e) => {
   const field = (key) => (data.get(key) || "").toString().trim();
 
   const message = [
-    "POSTED GIFT CARD REQUEST",
-    `Amount / treatment: ${field("amount")}`,
+    "POSTED GIFT CARD - paying on Fresha",
     `For: ${field("recipient")}`,
     `Address: ${field("address")}`,
     `Card message: ${field("card_message") || "-"}`,
@@ -40,19 +33,17 @@ giftForm.addEventListener("submit", async (e) => {
 
   const button = giftForm.querySelector("button[type=submit]");
   button.disabled = true;
-  button.textContent = "sending…";
+  button.textContent = "saving…";
 
   try {
     // no-cors: Apps Script doesn't send CORS headers, but the request still lands.
     await fetch(`${GIFT_SCRIPT_URL}?${params}`, { method: "GET", mode: "no-cors" });
-    giftForm.reset();
-    giftStatus.textContent =
-      "thank you! we've got your request and will be in touch soon to arrange payment.";
+    giftStatus.textContent = "thank you! taking you to fresha to pay…";
+    window.location.href = FRESHA_GIFT_URL;
   } catch (err) {
     giftStatus.textContent =
       "sorry, something went wrong. please try again or message us on instagram.";
-  } finally {
     button.disabled = false;
-    button.textContent = "request gift card";
+    button.textContent = "continue to payment";
   }
 });

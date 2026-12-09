@@ -19,6 +19,12 @@ function loadHTML(containerId, url, callback) {
     .catch((err) => console.error(`Failed to load ${url}:`, err));
 }
 
+// Fresha gift card page — used by the gift page buttons and the posted gift card form
+const FRESHA_GIFT_URL = "https://l.fresha.com/3mbctmtnm";
+document.querySelectorAll("a.fresha-gift-link").forEach((link) => {
+  link.href = FRESHA_GIFT_URL;
+});
+
 // Load header and footer
 loadHTML("header", "/partials/headers.html", () => {
   setActiveNav();

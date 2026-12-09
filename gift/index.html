@@ -86,151 +86,46 @@
     <div id="header"></div>
     <div class="spacer-small"></div>
 
-    <!-- Intro -->
-    <section class="container my-5" id="gift">
-      <h1 class="gift-title">
-        give care,<br />
-        <span class="gift-title-indent">give a moment to transcend</span>
-      </h1>
-      <hr />
+    <section class="container my-5 text-center" id="gift">
+      <h1 class="gift-heading">gift</h1>
+      <p class="gift-subtitle">give ca<span id="gift-care-r">r</span>e, give a moment to transcend</p>
 
-      <div class="row align-items-center g-5 mt-2">
-        <div class="col-md-6">
-          <img
-            src="/images/gift-card-box.webp"
-            alt="idle hands gift box on a windowsill beside a plant"
-            class="gift-img rounded"
-          />
-        </div>
-
-        <div class="col-md-6 gift-benefit">
-          <h2>who will benefit?</h2>
-          <p class="gift-lead">is someone in your life</p>
-          <ul class="gift-list">
-            <li>holding it all together</li>
-            <li>in need of pain relief</li>
-            <li>achieving great things</li>
-            <li>burnt out <span class="text-muted">(burning the wick at both ends)</span></li>
-            <li>going through a change</li>
-            <li>making you proud</li>
-          </ul>
-          <p class="gift-question">?</p>
-          <p class="gift-lead mb-0">cut them some slack and book now.</p>
-        </div>
+      <!-- stepped layout from Lynn's photo: intro indented a little,
+           list indented further, closing line back at the left.
+           js/gift.js lines "is someone" up under the r in "care" and the
+           list up under the n in "someone" -->
+      <div class="gift-benefit" id="gift-benefit">
+        <p class="gift-intro">is someo<span id="gift-someone-n">n</span>e in your life</p>
+        <ul class="gift-list">
+          <li>holding it all together</li>
+          <li>in need of pain relief</li>
+          <li>achieving great things</li>
+          <li>burnt out</li>
+          <li>(burning the wick at both ends)</li>
+          <li>going through a change</li>
+          <li>making you proud</li>
+        </ul>
+        <p class="gift-closing">cut them some slack and book now.</p>
       </div>
-    </section>
 
-    <!-- Two ways to buy -->
-    <section class="container my-5">
-      <div class="row g-4 justify-content-center text-center">
-        <div class="col-md-5">
-          <div class="gift-option">
-            <h3>gift card by email</h3>
-            <p>
-              buy online through fresha and it's sent straight to their inbox,
-              ready to book whenever suits them.
-            </p>
-            <!-- href is set in /js/gift_form.js (FRESHA_GIFT_URL) -->
-            <a id="fresha-gift-link" href="#" class="btn-standard gift-btn" target="_blank" rel="noopener"
-              >buy a gift card</a
-            >
-          </div>
-        </div>
-        <div class="col-md-5">
-          <div class="gift-option">
-            <h3>gift card in the post</h3>
-            <p>
-              prefer something to hold? we'll post a card to them - just fill
-              in a few details below.
-            </p>
-            <a href="#posted" class="btn-standard gift-btn">send one in the post</a>
-          </div>
-        </div>
+      <div class="gift-buttons">
+        <!-- href is set in /js/base.js (FRESHA_GIFT_URL) -->
+        <a href="https://l.fresha.com/3mbctmtnm" class="btn-standard gift-btn fresha-gift-link" target="_blank" rel="noopener"
+          >gift card by email</a
+        >
+        <a href="/gift/post/" class="btn-standard gift-btn">gift card by post</a>
       </div>
-    </section>
 
-    <!-- Posted gift card request -->
-    <section class="container my-5" id="posted">
-      <div class="row g-5 align-items-start">
-        <div class="col-md-5 d-none d-md-block">
-          <img
-            src="/images/gift-face-treatment.webp"
-            alt="face and neck massage treatment at idle hands"
-            class="gift-img rounded"
-          />
-        </div>
-
-        <div class="col-md-7">
-          <h2>a gift card in the post</h2>
-          <p class="text-muted">
-            tell us who it's for and where to send it. we'll be in touch to
-            arrange payment, then pop a card in the post.
-          </p>
-
-          <form id="giftForm" class="card p-4 shadow-sm rounded">
-            <h3 class="h5 mb-3">your details</h3>
-            <div class="mb-3">
-              <label for="name" class="form-label">your name</label>
-              <input type="text" class="form-control" id="name" name="name" required />
-            </div>
-            <div class="row">
-              <div class="col-sm-6 mb-3">
-                <label for="email" class="form-label">email</label>
-                <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required />
-              </div>
-              <div class="col-sm-6 mb-3">
-                <label for="phone" class="form-label">phone</label>
-                <input
-                  type="tel"
-                  class="form-control"
-                  id="phone"
-                  name="phone"
-                  placeholder="07700 900000"
-                  required
-                  pattern="^[0-9+\s]{10,15}$"
-                />
-              </div>
-            </div>
-
-            <h3 class="h5 mb-3 mt-2">the gift</h3>
-            <div class="mb-3">
-              <label for="amount" class="form-label">amount or treatment</label>
-              <input
-                type="text"
-                class="form-control"
-                id="amount"
-                name="amount"
-                placeholder="e.g. £80, or a 60 minute deep tissue"
-                required
-              />
-            </div>
-            <div class="mb-3">
-              <label for="recipient" class="form-label">who is it for?</label>
-              <input type="text" class="form-control" id="recipient" name="recipient" placeholder="their name" required />
-            </div>
-            <div class="mb-3">
-              <label for="address" class="form-label">their address, including postcode</label>
-              <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
-            </div>
-            <div class="mb-3">
-              <label for="card_message" class="form-label">message for the card <span class="text-muted">(optional)</span></label>
-              <textarea class="form-control" id="card_message" name="card_message" rows="3"></textarea>
-            </div>
-            <div class="mb-3">
-              <label for="needed_by" class="form-label">does it need to arrive by a certain date? <span class="text-muted">(optional)</span></label>
-              <input type="text" class="form-control" id="needed_by" name="needed_by" placeholder="e.g. before christmas" />
-            </div>
-
-            <button type="submit" class="btn w-100">request gift card</button>
-            <p id="giftFormStatus" class="mt-3 mb-0 text-center" role="status"></p>
-          </form>
-        </div>
-      </div>
+      <img
+        src="/images/gift-card-box.webp"
+        alt="idle hands gift box on a windowsill beside a plant"
+        class="gift-img rounded"
+      />
     </section>
 
     <div id="footer"></div>
 
     <script src="/js/base.js"></script>
-    <script src="/js/gift_form.js"></script>
+    <script src="/js/gift.js"></script>
   </body>
 </html>

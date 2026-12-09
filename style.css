@@ -571,70 +571,73 @@ p {
   }
 }
 
-/* ─── Gift gift/index.html ───────────────────────────────────────── */
+/* ─── Gift gift/index.html + gift/post/index.html ─────────────────── */
 
-.gift-title {
-  text-align: center;
+.gift-heading {
   font-weight: 400;
-  line-height: 1.3;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 1.5rem; /* gap between "gift" and "give care..." */
 }
 
-.gift-title-indent {
-  display: inline-block;
-  padding-left: 4em;
+/* "give care, give a moment to transcend" - slightly smaller than the heading */
+.gift-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  margin-bottom: 4rem;
 }
 
-.gift-img {
-  width: 100%;
-  max-height: 650px;
-  object-fit: cover;
+/* Stepped, left-aligned block (Lynn's layout): each line steps in further.
+   js/gift.js sets --intro-offset ("is someone" starts under the r in "care")
+   and --list-offset (the list starts under the n in "someone").
+   The % values are only fallbacks if the script doesn't run. */
+.gift-benefit {
+  --gift-gap: 6rem; /* gap above "cut them some slack" AND above the buttons */
+  max-width: 640px;
+  margin: 0 auto var(--gift-gap);
+  text-align: left;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
 }
 
-.gift-benefit h2 {
-  margin-bottom: 1.5rem;
-}
-
-.gift-lead {
-  font-size: 1.25rem;
+.gift-intro {
+  padding-left: var(--intro-offset, 12%);
+  margin-bottom: 2rem;
 }
 
 .gift-list {
   list-style: none;
-  padding-left: 2.5rem;
-  font-size: 1.15rem;
-  line-height: 2;
-}
-
-.gift-question {
-  font-size: 2rem;
-  text-align: right;
-  padding-right: 20%;
+  padding-left: var(--list-offset, 40%);
   margin: 0;
+  line-height: 1.7;
 }
 
-.gift-option {
-  height: 100%;
-  padding: 2rem 1.5rem;
-  border-radius: 12px;
-  background: #ebf1ff;
+.gift-closing {
+  margin-top: var(--gift-gap);
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .gift-benefit {
+    --gift-gap: 4rem;
+  }
+}
+
+.gift-buttons {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 0 3rem;
 }
 
 .gift-btn {
-  margin-top: 1rem;
+  margin: 0;
   font-size: clamp(16px, 2vw, 24px);
 }
 
-#posted {
-  scroll-margin-top: 8rem; /* clears the fixed nav when jumping to #posted */
-}
-
-@media (max-width: 768px) {
-  .gift-title-indent {
-    padding-left: 0;
-  }
+.gift-img {
+  width: 100%;
+  max-width: 600px;
+  max-height: 750px;
+  object-fit: cover;
 }
 
 /* ─── faq faq.html ───────────────────────────────────────── */
